@@ -1,0 +1,118 @@
+{
+  "$schema": "https://design-tokens.org/schemas/draft/2025/design-tokens.schema.json",
+  "name": "Alfslab Shell",
+  "version": "1.0.0",
+  "description": "Shared look-and-feel extracted from OPS Portal for redeploying across Alfslab apps.",
+  "meta": {
+    "sourceApp": "ops-portal",
+    "uiKit": "PatternFly 6",
+    "brandAccent": "red",
+    "defaultAccentHex": "#c9190b"
+  },
+  "color": {
+    "brand": {
+      "default": { "$value": "#c9190b", "$type": "color", "comment": "Primary CTA / accent (PF red-60-ish)" },
+      "100": { "$value": "#f9a8a0", "$type": "color" },
+      "200": { "$value": "#f56b5c", "$type": "color" },
+      "300": { "$value": "#e03c2e", "$type": "color" },
+      "400": { "$value": "#c9190b", "$type": "color" },
+      "500": { "$value": "#a30000", "$type": "color" },
+      "subtle": {
+        "100": { "$value": "#faeae8", "$type": "color" },
+        "200": { "$value": "#f5cbc6", "$type": "color" },
+        "300": { "$value": "#f9a8a0", "$type": "color" },
+        "400": { "$value": "#f56b5c", "$type": "color" }
+      }
+    },
+    "surface": {
+      "app": { "$value": "#c5cad4", "$type": "color", "comment": "Main canvas (light)" },
+      "appHi": { "$value": "#d0d5de", "$type": "color" },
+      "appLo": { "$value": "#b4bac6", "$type": "color" },
+      "menu": { "$value": "#aeb4c0", "$type": "color", "comment": "Sidebar + masthead" },
+      "menuHi": { "$value": "#bcc3cf", "$type": "color" },
+      "menuLo": { "$value": "#9aa1af", "$type": "color" },
+      "tile": { "$value": "#d8dde6", "$type": "color", "comment": "Raised cards / tiles" },
+      "tileHi": { "$value": "#e6e9f0", "$type": "color" },
+      "tileLo": { "$value": "#c7ceda", "$type": "color" }
+    },
+    "ink": {
+      "shadow": { "$value": "rgba(40, 48, 60, 0.28)", "$type": "color" },
+      "edge": { "$value": "rgba(70, 78, 92, 0.22)", "$type": "color" },
+      "highlight": { "$value": "rgba(255, 255, 255, 0.8)", "$type": "color" }
+    },
+    "status": {
+      "success": { "$value": "#3e8635", "$type": "color" },
+      "warning": { "$value": "#f0ab00", "$type": "color" },
+      "danger": { "$value": "#c9190b", "$type": "color" },
+      "info": { "$value": "#2b9af3", "$type": "color" },
+      "unknown": { "$value": "#6a6e73", "$type": "color" }
+    }
+  },
+  "elevation": {
+    "tile": {
+      "$value": "inset 0 1px 0 rgba(255,255,255,0.8), inset 1px 0 0 rgba(255,255,255,0.35), inset 0 -1px 0 rgba(70,78,92,0.14), inset -1px 0 0 rgba(70,78,92,0.08), 0 2px 3px rgba(40,48,60,0.08), 0 8px 18px -6px rgba(40,48,60,0.28)",
+      "$type": "shadow"
+    },
+    "tileHover": {
+      "$value": "inset 0 1px 0 rgba(255,255,255,0.9), inset 1px 0 0 rgba(255,255,255,0.4), inset 0 -1px 0 rgba(70,78,92,0.16), 0 3px 6px rgba(40,48,60,0.1), 0 12px 24px -8px rgba(40,48,60,0.34)",
+      "$type": "shadow"
+    },
+    "sidebar": {
+      "$value": "inset 0 1px 0 rgba(255,255,255,0.5), inset -1px 0 0 rgba(255,255,255,0.22), 5px 0 16px rgba(40,48,60,0.18), 1px 0 0 rgba(70,78,92,0.25)",
+      "$type": "shadow"
+    },
+    "masthead": {
+      "$value": "inset 0 1px 0 rgba(255,255,255,0.5), 0 2px 10px rgba(40,48,60,0.14)",
+      "$type": "shadow"
+    }
+  },
+  "gradient": {
+    "app": {
+      "$value": "linear-gradient(165deg, #d0d5de 0%, #c5cad4 45%, #b4bac6 100%)",
+      "$type": "gradient"
+    },
+    "menu": {
+      "$value": "linear-gradient(180deg, #bcc3cf 0%, #aeb4c0 48%, #9aa1af 100%)",
+      "$type": "gradient"
+    },
+    "tile": {
+      "$value": "linear-gradient(160deg, #e6e9f0 0%, #d8dde6 52%, #c7ceda 100%)",
+      "$type": "gradient"
+    }
+  },
+  "typography": {
+    "fontFamily": {
+      "$value": "\"RedHatText\", \"Red Hat Text\", Helvetica, Arial, sans-serif",
+      "$type": "fontFamily",
+      "comment": "PatternFly default; keep when using PF"
+    },
+    "fontFamilyDisplay": {
+      "$value": "\"RedHatDisplay\", \"Red Hat Display\", Helvetica, Arial, sans-serif",
+      "$type": "fontFamily"
+    },
+    "titleWeight": { "$value": "600", "$type": "fontWeight" },
+    "valueWeight": { "$value": "700", "$type": "fontWeight" },
+    "labelTracking": { "$value": "0.06em", "$type": "dimension" },
+    "labelTransform": { "$value": "uppercase", "$type": "other" }
+  },
+  "motion": {
+    "tileHover": { "$value": "150ms", "$type": "duration" },
+    "sidebar": { "$value": "200ms", "$type": "duration" },
+    "easing": { "$value": "ease", "$type": "cubicBezier" }
+  },
+  "layout": {
+    "sidebarWidth": { "$value": "18.125rem", "$type": "dimension" },
+    "mastheadLogoHeight": { "$value": "2.375rem", "$type": "dimension" },
+    "cardRadius": { "$value": "0", "$type": "dimension", "comment": "Prefer PF defaults; avoid heavy rounding" },
+    "linkTileMinWidth": { "$value": "14.375rem", "$type": "dimension" },
+    "linkTileMaxWidth": { "$value": "18.75rem", "$type": "dimension" }
+  },
+  "principles": [
+    "One composition per viewport — avoid dashboard clutter in heroes",
+    "Brand red is the only accent; no purple gradients",
+    "Light mode uses soft gray 3D plates, not flat white cards",
+    "Admin/settings may keep flatter PF chrome; app home uses alfslab-surface",
+    "Prefer PatternFly components over custom widgets",
+    "Dark mode keeps red brand tokens; surfaces fall back to PF dark"
+  ]
+}

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Alfslab Shell — Design preview</title>
+    <link rel="stylesheet" href="../tokens/alfslab-tokens.css" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: var(--alfslab-font);
+        background: var(--alfslab-gradient-app);
+        color: #1b1d21;
+        min-height: 100vh;
+      }
+      .shell {
+        display: grid;
+        grid-template-columns: 220px 1fr;
+        min-height: 100vh;
+      }
+      .side {
+        background: var(--alfslab-gradient-menu);
+        box-shadow: var(--alfslab-shadow-sidebar);
+        padding: 1.25rem 1rem;
+      }
+      .side h1 {
+        font-size: 1rem;
+        margin: 0 0 1rem;
+      }
+      .side a {
+        display: block;
+        padding: 0.45rem 0.6rem;
+        margin-bottom: 0.25rem;
+        color: inherit;
+        text-decoration: none;
+        border-radius: 2px;
+      }
+      .side a[aria-current="page"] {
+        background: var(--alfslab-brand);
+        color: #fff;
+        font-weight: 600;
+      }
+      .main {
+        padding: 1.5rem;
+      }
+      .bar {
+        background: var(--alfslab-gradient-menu);
+        box-shadow: var(--alfslab-shadow-masthead);
+        padding: 0.75rem 1.25rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin: -1.5rem -1.5rem 1.5rem;
+      }
+      .bar img {
+        height: 2.375rem;
+        width: auto;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+        gap: 0.85rem;
+      }
+      .tile {
+        background: var(--alfslab-gradient-tile);
+        border: 1px solid var(--alfslab-ink-edge);
+        box-shadow: var(--alfslab-shadow-tile);
+        padding: 1rem;
+        min-height: 5.5rem;
+        transition: box-shadow 150ms ease, transform 150ms ease;
+      }
+      .tile:hover {
+        box-shadow: var(--alfslab-shadow-tile-hover);
+        transform: translateY(-1px);
+      }
+      .tile strong {
+        display: block;
+        font-size: 0.95rem;
+      }
+      .tile span {
+        font-size: 0.72rem;
+        color: #6a6e73;
+      }
+      .btn {
+        display: inline-block;
+        margin-top: 1rem;
+        background: var(--alfslab-brand);
+        color: #fff;
+        border: 0;
+        padding: 0.55rem 1rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .swatches {
+        display: flex;
+        gap: 0.5rem;
+        margin: 1.25rem 0;
+        flex-wrap: wrap;
+      }
+      .swatches i {
+        width: 2.5rem;
+        height: 2.5rem;
+        border: 1px solid rgba(70, 78, 92, 0.25);
+        display: block;
+      }
+      h2 {
+        font-size: 1.15rem;
+        margin: 0 0 0.75rem;
+      }
+      p.lead {
+        max-width: 40rem;
+        color: #4f5255;
+        line-height: 1.45;
+      }
+    </style>
+  </head>
+  <body class="alfslab">
+    <div class="shell">
+      <aside class="side">
+        <h1>Alfslab Shell</h1>
+        <a href="#" aria-current="page">All apps</a>
+        <a href="#">Monitoring</a>
+        <a href="#">Labs</a>
+      </aside>
+      <main class="main">
+        <div class="bar">
+          <img src="../brand/logo.png" alt="Brand logo" />
+          <strong style="margin-left: auto; font-size: 0.85rem">Design preview</strong>
+        </div>
+        <h2>Common look &amp; feel</h2>
+        <p class="lead">
+          Soft gray 3D plates, red brand accent, PatternFly-compatible chrome.
+          Open this file in a browser to validate tokens before wiring another app.
+        </p>
+        <div class="swatches" aria-label="Brand swatches">
+          <i style="background: #c9190b" title="brand"></i>
+          <i style="background: #c5cad4" title="app"></i>
+          <i style="background: #aeb4c0" title="menu"></i>
+          <i style="background: #d8dde6" title="tile"></i>
+          <i style="background: #e6e9f0" title="tile hi"></i>
+          <i style="background: #a30000" title="brand 500"></i>
+        </div>
+        <div class="grid">
+          <div class="tile"><strong>OPS Portal</strong><span>portal.alfslab.com</span></div>
+          <div class="tile"><strong>Quay</strong><span>quay.io/abach</span></div>
+          <div class="tile"><strong>OpenShift</strong><span>console · cluster</span></div>
+          <div class="tile"><strong>TrueNAS</strong><span>storage</span></div>
+        </div>
+        <button class="btn" type="button">Primary action</button>
+      </main>
+    </div>
+  </body>
+</html>

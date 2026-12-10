@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="en" class="alfslab">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Alfslab Shell is a reusable design kit for consistent Alfslab applications."
+    />
+    <meta name="theme-color" content="#aeb4c0" />
+    <title>Alfslab Shell — Design system</title>
+    <link rel="icon" href="brand/logo.png" />
+    <link rel="stylesheet" href="tokens/alfslab-tokens.css" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        min-width: 20rem;
+        min-height: 100vh;
+        color: #1b1d21;
+        background: var(--alfslab-gradient-app);
+        font-family: var(--alfslab-font);
+        font-size: 1rem;
+        line-height: 1.6;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      a:focus-visible {
+        outline: 3px solid var(--alfslab-brand);
+        outline-offset: 3px;
+      }
+
+      .skip-link {
+        position: fixed;
+        top: 0.75rem;
+        left: 0.75rem;
+        z-index: 20;
+        padding: 0.6rem 0.85rem;
+        color: #fff;
+        background: var(--alfslab-brand);
+        transform: translateY(-180%);
+      }
+
+      .skip-link:focus {
+        transform: translateY(0);
+      }
+
+      .shell {
+        display: grid;
+        grid-template-columns: 15rem minmax(0, 1fr);
+        min-height: 100vh;
+      }
+
+      .sidebar {
+        position: sticky;
+        top: 0;
+        display: flex;
+        flex-direction: column;
+        height: 100vh;
+        padding: 1.4rem 1rem;
+        background: var(--alfslab-gradient-menu);
+        box-shadow: var(--alfslab-shadow-sidebar);
+        z-index: 2;
+      }
+
+      .wordmark {
+        display: block;
+        padding: 0.4rem 0.25rem 1.5rem;
+      }
+
+      .wordmark img {
+        display: block;
+        width: 100%;
+        max-width: 12.5rem;
+        height: auto;
+      }
+
+      .nav-label,
+      .eyebrow,
+      .card-kicker {
+        margin: 0 0 0.55rem;
+        color: #555b66;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      nav a {
+        display: block;
+        margin-bottom: 0.3rem;
+        padding: 0.55rem 0.7rem;
+        border-left: 3px solid transparent;
+        text-decoration: none;
+      }
+
+      nav a:hover {
+        border-left-color: var(--alfslab-brand);
+        background: rgba(255, 255, 255, 0.28);
+      }
+
+      .sidebar-meta {
+        margin-top: auto;
+        color: #4f5255;
+        font-size: 0.85rem;
+      }
+
+      main {
+        min-width: 0;
+      }
+
+      .masthead {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 4.25rem;
+        padding: 0.85rem clamp(1.25rem, 4vw, 4rem);
+        background: linear-gradient(
+          180deg,
+          rgba(188, 195, 207, 0.96),
+          rgba(174, 180, 192, 0.96)
+        );
+        box-shadow: var(--alfslab-shadow-masthead);
+        backdrop-filter: blur(8px);
+      }
+
+      .masthead strong {
+        font-family: var(--alfslab-font-display);
+        font-size: 1.05rem;
+      }
+
+      .version {
+        color: #4f5255;
+        font-size: 0.85rem;
+        font-weight: 700;
+      }
+
+      .content {
+        width: min(74rem, 100%);
+        margin: 0 auto;
+        padding: clamp(2.5rem, 7vw, 6.5rem) clamp(1.25rem, 4vw, 4rem) 4rem;
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1.3fr) minmax(17rem, 0.7fr);
+        gap: clamp(2rem, 5vw, 5rem);
+        align-items: center;
+        min-height: min(44rem, calc(100vh - 8rem));
+        padding-bottom: 4.5rem;
+      }
+
+      .eyebrow {
+        color: var(--alfslab-brand-500);
+      }
+
+      h1,
+      h2,
+      h3 {
+        font-family: var(--alfslab-font-display);
+        line-height: 1.15;
+      }
+
+      h1 {
+        max-width: 13ch;
+        margin: 0;
+        font-size: clamp(3rem, 8vw, 6.8rem);
+        letter-spacing: -0.045em;
+      }
+
+      h1 span {
+        color: var(--alfslab-brand);
+      }
+
+      .hero-copy {
+        max-width: 42rem;
+        margin: 1.5rem 0 0;
+        color: #45494f;
+        font-size: clamp(1.1rem, 2vw, 1.35rem);
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.85rem;
+        margin-top: 2rem;
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 3rem;
+        padding: 0.65rem 1.15rem;
+        border: 1px solid rgba(70, 78, 92, 0.3);
+        background: var(--alfslab-gradient-tile);
+        box-shadow: var(--alfslab-shadow-tile);
+        font-weight: 700;
+        text-decoration: none;
+        transition: box-shadow var(--alfslab-motion), transform var(--alfslab-motion);
+      }
+
+      .button:hover {
+        box-shadow: var(--alfslab-shadow-tile-hover);
+        transform: translateY(-1px);
+      }
+
+      .button-primary {
+        border-color: #9d1008;
+        color: #fff;
+        background: linear-gradient(180deg, #de2a1c, var(--alfslab-brand));
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 8px 18px -8px rgba(100, 8, 3, 0.65);
+      }
+
+      .hero-plate {
+        position: relative;
+        padding: 1.5rem;
+        border: 1px solid var(--alfslab-ink-edge);
+        background: var(--alfslab-gradient-tile);
+        box-shadow: var(--alfslab-shadow-tile);
+      }
+
+      .hero-plate::before {
+        content: "";
+        position: absolute;
+        top: 1.1rem;
+        right: 1.1rem;
+        width: 0.7rem;
+        height: 0.7rem;
+        border-radius: 50%;
+        background: var(--alfslab-brand);
+        box-shadow: 0 0 0 0.35rem rgba(201, 25, 11, 0.12);
+      }
+
+      .hero-plate img {
+        display: block;
+        width: min(100%, 20rem);
+        height: auto;
+        margin: 1rem auto 1.8rem;
+      }
+
+      .plate-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0.8rem 0;
+        border-top: 1px solid rgba(70, 78, 92, 0.18);
+      }
+
+      .plate-row span {
+        color: #555b66;
+        font-size: 0.9rem;
+      }
+
+      .plate-row strong {
+        color: var(--alfslab-brand-500);
+      }
+
+      section {
+        scroll-margin-top: 6rem;
+        padding: 4.5rem 0;
+        border-top: 1px solid rgba(70, 78, 92, 0.22);
+      }
+
+      .section-heading {
+        display: grid;
+        grid-template-columns: 0.8fr 1.2fr;
+        gap: 2rem;
+        margin-bottom: 2.5rem;
+      }
+
+      h2 {
+        margin: 0;
+        font-size: clamp(2rem, 5vw, 3.8rem);
+        letter-spacing: -0.03em;
+      }
+
+      .section-heading p {
+        max-width: 40rem;
+        margin: 0;
+        color: #4f5255;
+        font-size: 1.1rem;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1rem;
+      }
+
+      .card {
+        min-height: 15rem;
+        padding: 1.4rem;
+        border: 1px solid var(--alfslab-ink-edge);
+        background: var(--alfslab-gradient-tile);
+        box-shadow: var(--alfslab-shadow-tile);
+      }
+
+      .card h3 {
+        margin: 0 0 0.75rem;
+        font-size: 1.3rem;
+      }
+
+      .card p {
+        margin: 0;
+        color: #4f5255;
+      }
+
+      .swatches {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        height: 4.25rem;
+        margin-top: 2rem;
+        border: 1px solid var(--alfslab-ink-edge);
+        box-shadow: var(--alfslab-shadow-tile);
+      }
+
+      .swatches span:nth-child(1) { background: #c9190b; }
+      .swatches span:nth-child(2) { background: #c5cad4; }
+      .swatches span:nth-child(3) { background: #aeb4c0; }
+      .swatches span:nth-child(4) { background: #d8dde6; }
+      .swatches span:nth-child(5) { background: #e6e9f0; }
+      .swatches span:nth-child(6) { background: #a30000; }
+
+      .quickstart {
+        display: grid;
+        grid-template-columns: 0.8fr 1.2fr;
+        gap: 2rem;
+        align-items: start;
+      }
+
+      .code {
+        overflow-x: auto;
+        margin: 0;
+        padding: 1.35rem;
+        border: 1px solid #6f7580;
+        color: #f5f7fa;
+        background: #26292e;
+        box-shadow: var(--alfslab-shadow-tile);
+        font: 0.95rem/1.65 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      }
+
+      .code .accent {
+        color: #ff7468;
+      }
+
+      footer {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        padding-top: 3rem;
+        border-top: 1px solid rgba(70, 78, 92, 0.22);
+        color: #4f5255;
+        font-size: 0.9rem;
+      }
+
+      footer a {
+        font-weight: 700;
+      }
+
+      @media (max-width: 58rem) {
+        .shell {
+          display: block;
+        }
+
+        .sidebar {
+          position: static;
+          display: block;
+          height: auto;
+          padding: 1rem 1.25rem;
+        }
+
+        .wordmark {
+          display: inline-block;
+          width: 10rem;
+          padding: 0;
+          vertical-align: middle;
+        }
+
+        .nav-label,
+        .sidebar-meta {
+          display: none;
+        }
+
+        nav {
+          float: right;
+          display: flex;
+          gap: 0.25rem;
+        }
+
+        nav a {
+          margin: 0;
+          padding: 0.35rem 0.5rem;
+          border: 0;
+        }
+
+        .masthead {
+          top: 0;
+        }
+
+        .hero,
+        .section-heading,
+        .quickstart {
+          grid-template-columns: 1fr;
+        }
+
+        .hero {
+          min-height: auto;
+        }
+
+        .grid {
+          grid-template-columns: 1fr;
+        }
+
+        .card {
+          min-height: auto;
+        }
+      }
+
+      @media (max-width: 36rem) {
+        .sidebar {
+          text-align: center;
+        }
+
+        .wordmark {
+          display: block;
+          margin: 0 auto 0.75rem;
+        }
+
+        nav {
+          float: none;
+          justify-content: center;
+        }
+
+        nav a:last-child {
+          display: none;
+        }
+
+        .masthead {
+          min-height: 3.75rem;
+        }
+
+        .content {
+          padding-top: 3.5rem;
+        }
+
+        h1 {
+          font-size: clamp(2.8rem, 17vw, 4.5rem);
+        }
+
+        footer {
+          display: block;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        *,
+        *::before,
+        *::after {
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <div class="shell">
+      <aside class="sidebar" aria-label="Primary navigation">
+        <a class="wordmark" href="#top" aria-label="Alfslab Shell home">
+          <img src="brand/logo.png" alt="Alfslab" width="358" height="88" />
+        </a>
+        <p class="nav-label">Explore</p>
+        <nav>
+          <a href="#system">System</a>
+          <a href="#kit">Kit</a>
+          <a href="#start">Start</a>
+          <a href="preview/">Preview</a>
+        </nav>
+        <p class="sidebar-meta">Reusable interface foundations for Alfslab applications.</p>
+      </aside>
+
+      <main id="content">
+        <div class="masthead" id="top">
+          <strong>Alfslab Shell</strong>
+          <span class="version">Design kit · v1.0.0</span>
+        </div>
+
+        <div class="content">
+          <header class="hero">
+            <div>
+              <p class="eyebrow">A shared visual language</p>
+              <h1>One shell.<br /><span>Every app.</span></h1>
+              <p class="hero-copy">
+                A framework-agnostic design kit for consistent Alfslab products—built
+                from soft gray surfaces, precise elevation and one unmistakable red accent.
+              </p>
+              <div class="actions">
+                <a class="button button-primary" href="preview/">Open the preview</a>
+                <a class="button" href="https://github.com/alfbach/artwork">View on GitHub</a>
+              </div>
+            </div>
+
+            <div class="hero-plate" aria-label="Design kit summary">
+              <p class="card-kicker">System status</p>
+              <img src="brand/logo.png" alt="" width="358" height="88" />
+              <div class="plate-row"><span>Foundation</span><strong>PatternFly 6</strong></div>
+              <div class="plate-row"><span>Primary accent</span><strong>#C9190B</strong></div>
+              <div class="plate-row"><span>Current version</span><strong>1.0.0</strong></div>
+            </div>
+          </header>
+
+          <section id="system" aria-labelledby="system-title">
+            <div class="section-heading">
+              <h2 id="system-title">Built for recognition.</h2>
+              <p>
+                The shell turns a small set of deliberate choices into a consistent
+                experience across portals, dashboards and operational tools.
+              </p>
+            </div>
+            <div class="grid">
+              <article class="card">
+                <p class="card-kicker">Surfaces</p>
+                <h3>Quiet depth</h3>
+                <p>Layered gray plates, inset highlights and restrained shadows create hierarchy without visual noise.</p>
+              </article>
+              <article class="card">
+                <p class="card-kicker">Accent</p>
+                <h3>Red with purpose</h3>
+                <p>PatternFly red marks the brand and primary actions. It stays focused instead of becoming decoration.</p>
+              </article>
+              <article class="card">
+                <p class="card-kicker">Integration</p>
+                <h3>Framework friendly</h3>
+                <p>Use the tokens with PatternFly, another React kit or plain HTML and CSS—the contract stays the same.</p>
+              </article>
+            </div>
+            <div class="swatches" aria-label="Alfslab color palette">
+              <span title="Brand red"></span><span title="App surface"></span>
+              <span title="Menu surface"></span><span title="Tile"></span>
+              <span title="Tile highlight"></span><span title="Brand dark"></span>
+            </div>
+          </section>
+
+          <section id="kit" aria-labelledby="kit-title">
+            <div class="section-heading">
+              <h2 id="kit-title">Everything needed to start.</h2>
+              <p>
+                The repository is intentionally small: portable tokens, ready-made
+                surfaces, brand assets and practical integration guidance.
+              </p>
+            </div>
+            <div class="grid">
+              <article class="card">
+                <p class="card-kicker">Tokens</p>
+                <h3>CSS + JSON</h3>
+                <p>Colors, gradients, elevation, typography and motion live in one reusable contract.</p>
+              </article>
+              <article class="card">
+                <p class="card-kicker">Components</p>
+                <h3>Surface styles</h3>
+                <p>Drop-in masthead, sidebar, card and tile treatments for coherent application chrome.</p>
+              </article>
+              <article class="card">
+                <p class="card-kicker">Guidance</p>
+                <h3>Deployment notes</h3>
+                <p>Focused examples for PatternFly, plain HTML and other React component systems.</p>
+              </article>
+            </div>
+          </section>
+
+          <section id="start" aria-labelledby="start-title">
+            <div class="quickstart">
+              <div>
+                <p class="eyebrow">Quick start</p>
+                <h2 id="start-title">Add the shell in two lines.</h2>
+                <p>
+                  Import the tokens, add the root class and build with the same visual foundation as every other Alfslab app.
+                </p>
+                <div class="actions">
+                  <a class="button button-primary" href="DEPLOYMENT.md">Read the guide</a>
+                </div>
+              </div>
+              <pre class="code" aria-label="HTML quick start"><code><span class="accent">&lt;link</span> rel="stylesheet"
+  href="tokens/alfslab-tokens.css" <span class="accent">/&gt;</span>
+
+<span class="accent">&lt;html</span> class="alfslab"<span class="accent">&gt;</span>
+  …
+<span class="accent">&lt;/html&gt;</span></code></pre>
+            </div>
+          </section>
+
+          <footer>
+            <span>Alfslab Shell · Design kit v1.0.0</span>
+            <a href="https://github.com/alfbach">github.com/alfbach</a>
+          </footer>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
